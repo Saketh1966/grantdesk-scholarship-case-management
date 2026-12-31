@@ -1,0 +1,15 @@
+project:
+  name: grantdesk-scholarship-case-management
+  db_path: artifacts/grantdesk.db
+  report_dir: reports
+
+policy:
+  seeded_cases_count: 100
+  hourly_reviewer_capacity: 4
+  sla_alert_hours: 12.0
+  forbidden_real_id_keys:
+    - ssn
+    - aadhaar
+    - passport_number
+    - real_transcript_pdf
+    - bank_account_number

@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-12-31T10:08:51+00:00",
+  "status": "VERIFIED_SEEDED_PRODUCT",
+  "dataset_mode": "SEEDED_FAKE_APPLICATIONS",
+  "human_interviews_conducted": 0,
+  "zero_real_ids_or_marksheets": true,
+  "seeded_cases": 100,
+  "active_sla_alerts": 58,
+  "queue_simulation_100": {
+    "mode": "SEEDED_FAKE_APPLICATIONS_SIMULATION",
+    "hourly_reviewer_capacity": 4,
+    "fifo": {
+      "policy": "fifo",
+      "cases_replayed": 100,
+      "overall_mean_wait_hours": 4.66,
+      "urgent_complete_mean_wait_hours": 4.28,
+      "urgent_sla_breach_rate": 0.2778
+    },
+    "priority": {
+      "policy": "priority",
+      "cases_replayed": 100,
+      "overall_mean_wait_hours": 4.66,
+      "urgent_complete_mean_wait_hours": 0.5,
+      "urgent_sla_breach_rate": 0.0
+    }
+  }
+}

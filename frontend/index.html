@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GrantDesk — Scholarship Case Management &amp; Priority Queue</title>
+  <script src="/assets/plotly.min.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --accent:#1d4ed8; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:#0f172a; color:#f8fafc; padding:16px 28px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:20px; font-weight:700; }
+    header .sub { font-size:12px; color:#94a3b8; margin-top:2px; }
+    select, input { padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; }
+    .banner { background:#eff6ff; border-bottom:1px solid #bfdbfe; color:#1e3a8a; padding:8px 28px; font-size:12.5px; }
+    main { max-width:1360px; margin:20px auto; padding:0 24px 36px; display:grid; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+    .kpi .label { font-size:11px; text-transform:uppercase; color:var(--muted); }
+    .kpi .val { font-size:22px; font-weight:700; margin-top:4px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .card h2 { margin:0 0 10px; font-size:15px; font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:6px 7px; border-bottom:1px solid var(--border); }
+    th { font-size:11px; text-transform:uppercase; color:var(--muted); }
+    button { background:var(--accent); color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; }
+    button.sec { background:#475569; padding:4px 8px; font-size:11px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px; }
+    .msg { background:#f1f5f9; border-radius:6px; padding:8px 10px; font-size:12.5px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GrantDesk — Scholarship Case Completeness &amp; Reviewer Triage</h1>
+      <div class="sub">SQLite Dossiers · Automated Completeness Check · Discrepancy/Correction Loop · Duplicate Guard</div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center; font-size:13px;">
+      <span>Active Role:</span>
+      <select id="role-select">
+        <option value="applicant">Applicant (Read/Submit)</option>
+        <option value="reviewer" selected>Reviewer (Committee)</option>
+      </select>
+    </div>
+  </header>
+  <div class="banner">SEEDED_FAKE_APPLICATIONS (100 mock profiles &amp; stubs, ZERO real IDs or marksheets) · 0 live human interviews conducted.</div>
+  <main>
+    <section class="kpis" id="kpis"></section>
+    <section class="grid2">
+      <div class="card">
+        <h2>FIFO vs Completeness+Deadline Priority Replay (100 Applications)</h2>
+        <div id="queue-chart" style="height:270px;"></div>
+      </div>
+      <div class="card">
+        <h2>Submit Scholarship Application (With Duplicate &amp; Completeness Check)</h2>
+        <div class="form-grid">
+          <input id="f-alias" value="ApplicantAlias_901" placeholder="Mock Alias" />
+          <select id="f-prog"><option>STEM-FELLOW-2027</option><option>FIRST-GEN-SCHOLAR</option></select>
+          <select id="f-need"><option selected>High-Need</option><option>Standard</option></select>
+        </div>
+        <div class="form-grid">
+          <input id="f-dl" type="number" value="6" min="1" max="120" />
+          <input id="f-inc" value="mock_income_stub.json" placeholder="Income Stub" />
+          <input id="f-tr" value="mock_transcript_stub.json" placeholder="Transcript Stub" />
+        </div>
+        <button id="submit-btn" type="button">Submit Mock Dossier</button>
+        <div class="msg" id="form-msg">Ready for completeness verification...</div>
+      </div>
+    </section>
+    <section class="grid2">
+      <div class="card">
+        <h2>Reviewer Queue (Completeness &amp; Nearest Deadline Sorted)</h2>
+        <table id="case-table">
+          <thead><tr><th>Case ID</th><th>Alias</th><th>Program</th><th>Complete</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Overdue SLA Breach Alerts (&gt;12h Open/Correction)</h2>
+        <table id="sla-table">
+          <thead><tr><th>Case ID</th><th>Program</th><th>Age (h)</th><th>Status</th><th>Missing/Note</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
