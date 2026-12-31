@@ -1,0 +1,24 @@
+{
+  "project": "grantdesk-scholarship-case-management",
+  "project_number": 22,
+  "status": "VERIFIED_SEEDED_PRODUCT",
+  "repo_url": "https://github.com/Saketh1966/grantdesk-scholarship-case-management",
+  "impl_sha": "9a4d1e391719efdc7a7486a4052a7fd5c2687d56",
+  "human_interviews_conducted": 0,
+  "metrics": {
+    "seeded_cases": 100,
+    "active_sla_alerts": 58,
+    "fifo_urgent_wait_hours": 4.28,
+    "priority_urgent_wait_hours": 0.5,
+    "fifo_urgent_breach_rate": 0.2778,
+    "priority_urgent_breach_rate": 0.0,
+    "pytest_passed": 1,
+    "ruff_errors": 0,
+    "playwright_console_errors": 0
+  },
+  "cv_bullets": [
+    "Built SQLite+FastAPI scholarship dossier system on 100 fake profiles with zero real IDs; 0 human interviews.",
+    "Cut simulated urgent-complete reviewer wait from 4.28h (FIFO, 27.8% SLA breach) to 0.50h (0.0% breach).",
+    "Verified dossier completeness scoring, discrepancy resubmission loop, 409 dedupe, 403 RBAC, Playwright UI."
+  ]
+}
